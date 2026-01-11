@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Bienvenido al Curso de Cursor</h1>
+<p style="text-align: center; margin-bottom: 3rem; font-size: 1.2rem; color: #94a3b8;">
+    Explora los ejercicios desarrollados con Flask y Python.
+</p>
+
+<div class="grid">
+    <a href="/calculator" class="card-link">
+        <div class="glass-card">
+            <h2>Ejercicio A</h2>
+            <p>Calculadora Simple</p>
+            <div style="margin-top: 1rem; color: var(--primary-color);">Probar &rarr;</div>
+        </div>
+    </a>
+
+    <a href="/fizzbuzz" class="card-link">
+        <div class="glass-card">
+            <h2>Ejercicio B</h2>
+            <p>FizzBuzz (1-50)</p>
+            <div style="margin-top: 1rem; color: var(--secondary-color);">Ver Resultado &rarr;</div>
+        </div>
+    </a>
+
+    <a href="/analysis" class="card-link">
+        <div class="glass-card">
+            <h2>Ejercicio C</h2>
+            <p>Análisis de Datos</p>
+            <div style="margin-top: 1rem; color: #a855f7;">Analizar &rarr;</div>
+        </div>
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="width: 100%;">
+    <h1>FizzBuzz (1-50)</h1>
+    <div class="glass-card">
+        <div class="fizzbuzz-grid">
+            {% for item in output %}
+            <div class="fb-item 
+                    {% if item == 'Fizz' %}fb-fizz
+                    {% elif item == 'Buzz' %}fb-buzz
+                    {% elif item == 'FizzBuzz' %}fb-fizzbuzz
+                    {% endif %}">
+                {{ item }}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

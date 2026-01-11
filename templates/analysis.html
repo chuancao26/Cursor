@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="width: 100%;">
+    <h1>Análisis de Datos</h1>
+
+    {% if results.error %}
+    <div class="glass-card" style="color: #ef4444;">
+        Error: {{ results.error }}
+    </div>
+    {% else %}
+    <div class="stats-grid">
+        {% for col, stat in results.stats.items() %}
+        <div class="stat-card">
+            <h3>{{ col }}</h3>
+            <p>Media: <span class="stat-value">{{ "%.2f"|format(stat.media) }}</span></p>
+            <p>Mediana: <span class="stat-value">{{ "%.2f"|format(stat.mediana) }}</span></p>
+            <p>Desv. Std: <span class="stat-value">{{ "%.2f"|format(stat.std) }}</span></p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="glass-card plot-container">
+        {% if results.plot_url %}
+        <img src="data:image/png;base64,{{ results.plot_url }}" alt="Gráfico de dispersión">
+        {% elif results.plot_error %}
+        <p class="error">{{ results.plot_error }}</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
